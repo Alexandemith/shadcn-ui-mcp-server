@@ -145,6 +145,7 @@ async function generatePreviewHtml({
     ${includeStyles ? `
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .code-block { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; }
@@ -192,8 +193,16 @@ async function generatePreviewHtml({
     <div class="max-w-4xl mx-auto">
         <!-- Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">${componentName} Preview</h1>
-            <p class="text-gray-600">Preview and test your shadcn/ui component before pushing to repository</p>
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">${componentName} Preview</h1>
+                    <p class="text-gray-600">Preview and test your shadcn/ui component before pushing to repository</p>
+                </div>
+                <a href="./components-dashboard.html" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium">
+                    <i class="fas fa-th-large mr-2"></i>
+                    View All Components
+                </a>
+            </div>
             <div class="flex gap-2 mt-4">
                 <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-sm">Framework: ${frameworkInfo.current}</span>
                 <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-sm">Mode: ${previewMode}</span>
@@ -202,20 +211,23 @@ async function generatePreviewHtml({
         </div>
 
         <!-- Component Analysis -->
-        <div class="preview-section">
-            <h2 class="text-xl font-semibold mb-4">Component Analysis</h2>
+        <div class="preview-section bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+            <h2 class="text-xl font-semibold mb-4 text-blue-900">📊 Component Analysis</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white p-4 rounded border">
-                    <h3 class="font-medium text-gray-900">Props Found</h3>
-                    <p class="text-2xl font-bold text-blue-600">${componentAnalysis.propsCount}</p>
+                <div class="bg-white p-6 rounded-lg border border-blue-100 shadow-sm">
+                    <h3 class="font-medium text-gray-900 mb-2">Props Found</h3>
+                    <p class="text-3xl font-bold text-blue-600">${componentAnalysis.propsCount}</p>
+                    <p class="text-sm text-gray-500 mt-1">Interface properties</p>
                 </div>
-                <div class="bg-white p-4 rounded border">
-                    <h3 class="font-medium text-gray-900">TypeScript</h3>
-                    <p class="text-2xl font-bold ${componentAnalysis.hasTypeScript ? 'text-green-600' : 'text-red-600'}">${componentAnalysis.hasTypeScript ? '✓' : '✗'}</p>
+                <div class="bg-white p-6 rounded-lg border border-blue-100 shadow-sm">
+                    <h3 class="font-medium text-gray-900 mb-2">TypeScript</h3>
+                    <p class="text-3xl font-bold ${componentAnalysis.hasTypeScript ? 'text-green-600' : 'text-red-600'}">${componentAnalysis.hasTypeScript ? '✓' : '✗'}</p>
+                    <p class="text-sm text-gray-500 mt-1">${componentAnalysis.hasTypeScript ? 'Type definitions found' : 'No type definitions'}</p>
                 </div>
-                <div class="bg-white p-4 rounded border">
-                    <h3 class="font-medium text-gray-900">Shadcn Compliant</h3>
-                    <p class="text-2xl font-bold ${componentAnalysis.isShadcnCompliant ? 'text-green-600' : 'text-yellow-600'}">${componentAnalysis.isShadcnCompliant ? '✓' : '~'}</p>
+                <div class="bg-white p-6 rounded-lg border border-blue-100 shadow-sm">
+                    <h3 class="font-medium text-gray-900 mb-2">Shadcn Compliant</h3>
+                    <p class="text-3xl font-bold ${componentAnalysis.isShadcnCompliant ? 'text-green-600' : 'text-yellow-600'}">${componentAnalysis.isShadcnCompliant ? '✓' : '~'}</p>
+                    <p class="text-sm text-gray-500 mt-1">${componentAnalysis.isShadcnCompliant ? 'Fully compliant' : 'Partial compliance'}</p>
                 </div>
             </div>
             ${componentAnalysis.props.length > 0 ? `
